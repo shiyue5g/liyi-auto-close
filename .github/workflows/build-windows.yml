@@ -1,0 +1,33 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install pyinstaller websocket-client requests
+
+      - name: Build Windows EXE
+        run: |
+          pyinstaller --onefile --windowed --name "公告自动关闭助手" --clean --noconfirm auto_close_announcement.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 公告自动关闭助手
+          path: dist/公告自动关闭助手.exe
+          if-no-files-found: error
