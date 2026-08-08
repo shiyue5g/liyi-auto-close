@@ -16,3 +16,8 @@ dist/
 .DS_Store
 windows_python_embed/
 windows_release/
+windows_lib/
+auto_close_announcement.dist/
+auto_close_announcement.build/
+auto_close_announcement.onefile-build/
+nuitka-crash-report.xml
