@@ -1,0 +1,54 @@
+====================================================
+  公告自动关闭助手 - Windows 打包说明
+====================================================
+
+【问题说明】
+由于当前是 macOS 系统，无法直接编译 Windows exe 文件。
+以下提供两种解决方案：
+
+----------------------------------------------------
+方案一：在 Windows 机器上打包（推荐）
+----------------------------------------------------
+1. 将整个 liyiauto 文件夹复制到 Windows 电脑
+2. 安装 Python 3.8+（从 https://www.python.org/downloads/）
+3. 安装依赖：
+   pip install pyinstaller websocket-client requests
+4. 打包成 exe：
+   pyinstaller --onefile --windowed --name "公告自动关闭助手" auto_close_announcement.py
+5. 生成的 exe 在 dist/ 文件夹中
+
+----------------------------------------------------
+方案二：使用当前文件（无需打包）
+----------------------------------------------------
+1. 将整个 liyiauto 文件夹复制到 Windows 电脑
+2. 安装 Python 3.8+
+3. 安装依赖：
+   pip install websocket-client requests
+4. 双击运行 windows_launcher.bat
+   或命令行运行：python auto_close_announcement.py
+
+----------------------------------------------------
+方案三：使用在线编译服务
+----------------------------------------------------
+1. 将项目上传到 GitHub
+2. 使用 GitHub Actions 或其他 CI/CD 服务编译
+3. 下载生成的 Windows exe
+
+====================================================
+  文件清单
+====================================================
+- auto_close_announcement.py  (主程序)
+- windows_launcher.bat        (Windows 启动脚本)
+- config.json                 (配置文件)
+- requirements.txt            (依赖列表)
+- README.md                   (使用说明)
+- 打包说明.txt                (本文件)
+
+====================================================
+  使用提示
+====================================================
+Chrome 需要以调试模式启动：
+chrome.exe --remote-debugging-port=9225 --user-data-dir="D:\chrome_data"
+
+运行程序后会自动连接 Chrome，检测并关闭公告弹窗。
+按 Ctrl+C 停止程序。

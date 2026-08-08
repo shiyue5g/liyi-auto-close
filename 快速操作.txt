@@ -1,0 +1,36 @@
+═══════════════════════════════════════════════════════════
+  公告自动关闭助手 - 快速推送指南
+═══════════════════════════════════════════════════════════
+
+【第1步】打开浏览器生成 Token
+────────────────────────────
+访问：https://github.com/settings/tokens/new
+
+填写：
+  Note:       liyi-auto-close
+  Expiration: 2026-08-08
+  Scopes:     勾选 repo（全选）
+
+点击 Generate token
+⚠️ 复制生成的 token（ghp_开头）
+
+────────────────────────────
+【第2步】返回终端执行
+
+在终端输入以下命令，密码处粘贴 token：
+
+  git push -u origin main
+
+当提示：
+  Username for 'https://github.com': shiyue5g
+  Password for 'https://shiyue5g@github.com':
+  
+输入：shiyue5g
+密码：粘贴 ghp_xxxxxxxx（不显示，正常粘贴后回车）
+
+────────────────────────────
+【第3步】等待编译完成后下载 EXE
+
+访问：https://github.com/shiyue5g/liyi-auto-close/actions
+等待约 2 分钟，右侧 Artifacts 下载 exe 文件
+═══════════════════════════════════════════════════════════
