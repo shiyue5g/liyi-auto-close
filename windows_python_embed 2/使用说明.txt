@@ -1,0 +1,41 @@
+====================================================
+  公告自动关闭助手 - Windows 使用说明
+====================================================
+
+【使用方法】
+
+1. 确保 Chrome 以调试模式运行：
+   方式一：修改 Chrome 快捷方式属性
+   右键 Chrome 快捷方式 -> 属性
+   在"目标"后面添加： --remote-debugging-port=9225 --user-data-dir="D:\chrome_data"
+   
+   方式二：命令行启动
+   chrome.exe --remote-debugging-port=9225 --user-data-dir="D:\chrome_data"
+
+2. 双击 run.bat 即可自动检测并关闭公告弹窗
+
+3. 如需指定页面，运行：
+   run.bat -u "你的网站域名"
+
+【参数说明】
+
+  -p 端口号    Chrome 调试端口 (默认: 9225)
+  -u URL       目标页面 URL
+  -i 秒数      轮询间隔 (默认: 2.0)
+  -n 次数      最大轮询次数 (0=无限)
+
+【文件说明】
+
+  python.exe              Windows Python 解释器
+  auto_close_announcement.py  主程序
+  config.json             配置文件
+  run.bat                 启动脚本
+  使用说明.txt            本文档
+
+【注意事项】
+
+  - 程序需要网络连接（访问 Chrome 远程调试端口）
+  - 按 Ctrl+C 可停止程序
+  - 公告按钮 .ui_close 必须可见才能被检测
+
+====================================================

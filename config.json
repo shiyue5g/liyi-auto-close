@@ -2,6 +2,6 @@
   "chrome_debug_port": 9225,
   "target_url": "",
   "selector": ".ui_close",
-  "poll_interval_sec": 2.0,
+  "poll_interval_sec": 1.0,
   "max_polls": 0
 }

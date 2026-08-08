@@ -1,34 +1,31 @@
 ============================================================
-  GitHub Token 设置指南（替换密码认证）
+  GitHub Token 设置步骤
 ============================================================
 
-【问题】GitHub 已禁止使用密码进行 Git 操作
-
-【解决方案】使用 Personal Access Token (PAT)
-
-步骤 1：生成 Token
+第 1 步：勾选权限
 ------------------
-1. 打开浏览器访问：
-   https://github.com/settings/tokens/new
+在页面上找到：
+  ☐ repo  ← 点击勾选这个方框
+  （其他权限可以不勾）
 
-2. 填写以下信息：
-   - Note: liyi-auto-close
-   - Expiration: 2026-08-08（或选择 90 days）
-   - Select scopes: ✅ 勾选 repo（全勾）
+第 2 步：生成 Token
+------------------
+点击页面底部绿色的 "Generate token" 按钮
 
-3. 点击绿色按钮 "Generate token"
+第 3 步：复制 Token
+------------------
+⚠️ 页面只会显示一次 Token！
+格式类似：ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+立即复制并保存！
 
-4. ⚠️ 立即复制 token（格式：ghp_xxxxxxxxxxxxxxxxxxxx）
-   关闭页面后无法再次查看！
-
-步骤 2：使用 Token 推送
-------------------------
-在终端执行以下命令，密码处粘贴 token：
+第 4 步：在终端推送
+------------------
+终端执行以下命令，密码处粘贴 token：
 
   git push -u origin main
 
   当提示输入密码时：
-  - 粘贴你复制的 token
-  - 按回车（密码不会显示，正常）
+  - 粘贴 ghp_xxxxxxxx（不显示，正常）
+  - 按回车
 
 ============================================================
